@@ -201,7 +201,7 @@ deployment access. The GitHub Actions design requires:
 Record these before writing the role:
 
 ```text
-GitHub owner/repository: hakkdevops/mlops
+GitHub owner/repository: hakkdevops/mlops-lab
 Deployment branch: main
 GitHub protected environment: dev
 AWS account ID: verified at deployment time; not stored in Git
