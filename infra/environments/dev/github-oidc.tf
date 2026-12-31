@@ -23,7 +23,7 @@ resource "aws_iam_role" "github_plan" {
         Condition = {
           StringEquals = {
             "token.actions.githubusercontent.com:aud" = "sts.amazonaws.com"
-            "token.actions.githubusercontent.com:sub" = "repo:hakkdevops/mlops-lab:pull_request"
+            "token.actions.githubusercontent.com:sub" = "repo:hakkdevops@183829746/mlops-lab@1519569301:pull_request"
           }
         }
       }
@@ -135,7 +135,7 @@ resource "aws_iam_role" "github_apply" {
         Condition = {
           StringEquals = {
             "token.actions.githubusercontent.com:aud" = "sts.amazonaws.com"
-            "token.actions.githubusercontent.com:sub" = "repo:hakkdevops/mlops-lab:environment:dev"
+            "token.actions.githubusercontent.com:sub" = "repo:hakkdevops@183829746/mlops-lab@1519569301:environment:dev"
           }
         }
       }

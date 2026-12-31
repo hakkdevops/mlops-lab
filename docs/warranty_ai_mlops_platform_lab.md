@@ -219,6 +219,27 @@ aud = sts.amazonaws.com
 sub = repo:OWNER/REPOSITORY:environment:ENVIRONMENT
 ```
 
+The example above is the default name-based prefix. Before writing the trust
+policy, inspect the repository's live setting:
+
+```powershell
+gh api repos/OWNER/REPOSITORY/actions/oidc/customization/sub
+```
+
+If `use_immutable_subject` is `true`, GitHub replaces the owner and repository
+names with stable numeric IDs. For this repository, the configured prefix is
+`repo:hakkdevops@183829746/mlops-lab@1519569301`, producing these exact plan and
+apply subjects:
+
+```text
+repo:hakkdevops@183829746/mlops-lab@1519569301:pull_request
+repo:hakkdevops@183829746/mlops-lab@1519569301:environment:dev
+```
+
+Use the exact emitted prefix in AWS. A repository rename can otherwise change
+the name-based subject, while immutable IDs preserve the identity across
+renames.
+
 Use an environment subject for deployment approval when the repository
 supports GitHub environments. Do not use a wildcard `sub` in a shared or
 production-like account.
