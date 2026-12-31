@@ -6,6 +6,7 @@ on:
       - main
     paths:
       - "infra/**"
+      - "docs/**"
       - ".github/workflows/terraform-plan.yml"
 
 permissions:

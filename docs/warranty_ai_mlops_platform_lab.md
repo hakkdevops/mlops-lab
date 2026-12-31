@@ -284,12 +284,12 @@ terraform apply reviewed-plan
 
 Completion evidence:
 
-- [ ] Repository and environment values decided.
-- [ ] Separate plan and apply roles designed and reviewed.
-- [ ] Trust policy limited to the exact repository and environment/branch.
-- [ ] Pull requests run format, validation, and plan checks.
-- [ ] Apply requires review.
-- [ ] A failed authentication attempt does not reveal secrets.
+- [x] Repository and environment values decided.
+- [x] Separate plan and apply roles designed and reviewed.
+- [x] Trust policy limited to the exact repository and environment/branch.
+- [x] Pull requests run format, validation, and plan checks.
+- [x] Apply requires review.
+- [x] A failed authentication attempt does not reveal secrets.
 
 ## 3. [BUILD] Define the warranty data contract
 
