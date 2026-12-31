@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   terraform-plan:
-    name: Validate development Terraform
+    name: Terraform plan/Validate development Terraform
     runs-on: ubuntu-latest
 
     defaults:
