@@ -23,7 +23,10 @@ resource "aws_iam_role" "github_plan" {
         Condition = {
           StringEquals = {
             "token.actions.githubusercontent.com:aud" = "sts.amazonaws.com"
-            "token.actions.githubusercontent.com:sub" = "repo:hakkdevops@183829746/mlops-lab@1519569301:pull_request"
+            "token.actions.githubusercontent.com:sub" = [
+              "repo:hakkdevops@183829746/mlops-lab@1519569301:pull_request",
+              "repo:hakkdevops@183829746/mlops-lab@1519569301:ref:refs/heads/main"
+            ]
           }
         }
       }
