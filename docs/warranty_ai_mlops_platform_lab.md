@@ -264,7 +264,6 @@ Start with a pull-request workflow:
 
 ```text
 checkout
-detect infrastructure changes
 terraform fmt -check
 terraform init
 terraform validate
@@ -273,11 +272,10 @@ upload sanitized plan summary
 ```
 
 Documentation-only pull requests use a separate workflow that validates
-Markdown files and local links without AWS credentials. Because branch
-protection requires the existing Terraform check name, that workflow also
-performs the documentation-only path when no infrastructure files changed.
-Terraform setup, OIDC authentication, initialization, validation, and planning
-are skipped for that path.
+Markdown files and local links without AWS credentials. Its path filters are
+separate from the Terraform workflow, so documentation changes do not start
+Terraform or assume an AWS role. Pull requests that change both areas run both
+workflows.
 
 Do not automatically apply pull requests. An apply workflow should:
 
