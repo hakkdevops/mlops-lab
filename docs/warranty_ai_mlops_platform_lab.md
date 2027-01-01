@@ -293,6 +293,10 @@ Completion evidence:
 
 ## 3. [BUILD] Define the warranty data contract
 
+Follow the
+[Stage 3 learner/agent exercise](stage-3-data-contract-exercise.md) for the
+step-by-step implementation, checkpoints, commands, and completion evidence.
+
 Start with synthetic JSON or CSV records. Every record should demonstrate
 where data quality and governance controls apply.
 
