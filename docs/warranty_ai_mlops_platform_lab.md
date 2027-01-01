@@ -271,6 +271,12 @@ terraform plan
 upload sanitized plan summary
 ```
 
+Documentation-only pull requests use a separate workflow that validates
+Markdown files and local links without AWS credentials. Its path filters are
+separate from the Terraform workflow, so documentation changes do not start
+Terraform or assume an AWS role. Pull requests that change both areas run both
+workflows.
+
 Do not automatically apply pull requests. An apply workflow should:
 
 ```text
