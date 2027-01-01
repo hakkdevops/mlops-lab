@@ -11,7 +11,7 @@ An IAM role has two different parts:
 - A **permissions policy** defines what an assumed role may do. Access can
   also depend on bucket policies, KMS key policies, permission boundaries,
   organization policies, and explicit denies.
- 
+
 ## Planned roles
 
 | Role | Intended trusted identity | Required access to design | Status |
