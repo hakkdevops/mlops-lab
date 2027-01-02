@@ -253,6 +253,39 @@ The test still fails until `validate_record` exists.
 
 ## Lesson 7: Assert lineage is always present
 
+Production code has two timestamp modes:
+
+```text
+Caller supplies a timestamp
+  -> preserve that exact timestamp
+
+Caller does not supply a timestamp
+  -> generate the current UTC timestamp
+```
+
+The caller-supplied mode is useful when the ingestion boundary has already
+recorded when the object arrived. Every later component should preserve that
+one timestamp instead of generating different timestamps.
+
+The automatically generated mode is the fallback for a direct local call or
+another caller that does not already have an ingestion timestamp.
+
+The production-friendly function signature is:
+
+```python
+def validate_record(
+    record: dict,
+    source_object_name: str,
+    ingestion_timestamp: str | None = None,
+) -> dict:
+    ...
+```
+
+`None` means no value was supplied. The production implementation then
+generates the current UTC timestamp. A supplied string is reused unchanged.
+
+### Test the supplied-timestamp path
+
 Add:
 
 ```python
@@ -275,9 +308,56 @@ def test_valid_record_has_lineage() -> None:
 
 Important testing idea:
 
-- Pass a fixed timestamp so the test is reproducible.
+- The fixed timestamp is not pretending to be the current production time.
+- It represents a timestamp received from the ingestion boundary.
+- Passing it makes this test reproducible and proves that validation preserves
+  the upstream value unchanged.
 - Do not calculate or hard-code the checksum yet; first prove the key exists.
 - A later test will independently calculate the checksum and compare it.
+
+### Test the generated-timestamp path
+
+Also test that a caller that does not supply a timestamp receives a real UTC
+value:
+
+```python
+from datetime import datetime, timezone
+
+
+def test_valid_record_generates_ingestion_timestamp() -> None:
+    from src.validation.schema import validate_record
+
+    before = datetime.now(timezone.utc)
+    result = validate_record(
+        load_fixture("valid_warranty_claim.json"),
+        source_object_name="fixtures/valid_warranty_claim.json",
+    )
+    after = datetime.now(timezone.utc)
+
+    generated = datetime.fromisoformat(
+        result["lineage"]["ingestion_timestamp"].replace("Z", "+00:00")
+    )
+
+    assert generated.tzinfo == timezone.utc
+    assert before <= generated <= after
+```
+
+What this test proves:
+
+- Omitting the optional argument activates generation.
+- The generated value is a valid ISO 8601 timestamp.
+- The `Z` suffix is interpreted as UTC.
+- Generation happened during this function call, between `before` and `after`.
+
+Run both timestamp tests:
+
+```bash
+python -m pytest tests/test_validation.py::test_valid_record_has_lineage -q
+python -m pytest tests/test_validation.py::test_valid_record_generates_ingestion_timestamp -q
+```
+
+The fixed timestamp and the generated timestamp are not competing approaches.
+They test the two supported production paths.
 
 ## Lesson 8: Test the invalid fixture
 
