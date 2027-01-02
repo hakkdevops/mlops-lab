@@ -1,0 +1,10 @@
+{
+  "claim_id": "CLAIM-000001",
+  "vehicle_model": "Demo Sedan 2.0",
+  "model_year": 2023,
+  "claim_date": "2026-10-15",
+  "fault_category": "electrical",
+  "description": "Synthetic intermittent sensor warning during laboratory testing.",
+  "labor_hours": 1.5,
+  "resolution": "Synthetic sensor replacement and verification."
+}

@@ -1,0 +1,10 @@
+{
+  "claim_id": "CLAIM-invalid",
+  "vehicle_model": "Demo Hatchback",
+  "model_year": 2024,
+  "claim_date": "2099-12-31",
+  "fault_category": "unknown",
+  "description": "Synthetic invalid record for laboratory validation testing.",
+  "labor_hours": -1,
+  "resolution": "Synthetic pending resolution."
+}

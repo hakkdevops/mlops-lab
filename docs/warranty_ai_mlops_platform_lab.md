@@ -345,10 +345,10 @@ tests/
 
 Completion evidence:
 
-- [ ] Schema is versioned.
-- [ ] Validation rules are tested.
-- [ ] At least one valid, invalid, and duplicate record is included.
-- [ ] Every output has lineage metadata.
+- [x] Schema is versioned.
+- [x] Validation rules are tested.
+- [x] At least one valid, invalid, and duplicate record is included.
+- [x] Every output has lineage metadata.
 
 ## 4. [BUILD] Build the first Python ingestion pipeline
 
