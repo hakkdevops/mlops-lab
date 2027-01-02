@@ -5,6 +5,10 @@ This exercise implements the Stage 3 goal from the
 versioned contract for synthetic warranty records before building the
 ingestion pipeline.
 
+For a slower lesson-by-lesson introduction to writing pytest tests, use the
+[Stage 3 Python testing practice guide](stage-3-python-testing-practice.md).
+Type the examples yourself and stop after each lesson.
+
 Work from one feature branch. The learner should run commands, inspect the
 changes, and explain each checkpoint. The coding agent should make small,
 reviewable edits and stop at each `[CHECKPOINT]` rather than completing the
