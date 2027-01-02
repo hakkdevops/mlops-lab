@@ -1,0 +1,10 @@
+{
+  "claim_id": "CLAIM-000001",
+  "vehicle_model": "Demo Crossover 1.5",
+  "model_year": 2024,
+  "claim_date": "2026-11-10",
+  "fault_category": "brakes",
+  "description": "Synthetic duplicate claim fixture for laboratory testing.",
+  "labor_hours": 2.0,
+  "resolution": "Synthetic brake inspection and replacement."
+}
